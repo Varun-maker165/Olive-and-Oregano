@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive & Oregano | About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo" onclick="location.href='index.html'">🌿 Olive & Oregano</div>
+  <button class="hamburger" id="hamburger">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="recipes.html">Recipes</a></li>
+    <li><a href="add-recipe.html">Add Recipe</a></li>
+    <li><a href="favorites.html">Favorites</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" id="authNavBtn" onclick="openAuthModal()">Login</a></li>
+  </ul>
+</nav>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="loginForm">
+      <h2>Welcome Back 👋</h2>
+      <input type="email" id="loginEmail" placeholder="Email Address" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <p class="form-error" id="loginError"></p>
+      <button class="btn-primary full-width" onclick="handleLogin()">Login</button>
+    </div>
+    <div id="signupForm" style="display:none;">
+      <h2>Create Account 🍽️</h2>
+      <input type="text" id="signupName" placeholder="Full Name" />
+      <input type="email" id="signupEmail" placeholder="Email Address" />
+      <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" />
+      <p class="form-error" id="signupError"></p>
+      <button class="btn-primary full-width" onclick="handleSignup()">Sign Up</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div class="container about-box">
+  <h2 class="section-title">About This Project</h2>
+
+  <p>
+    <strong>Olive & Oregano</strong> is a Recipe Search Website. It lets users explore, search, filter, and save
+    recipes from cuisines around the world — and even add their own.
+  </p>
+
+  <br />
+
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-icon">🔍</div>
+      <h4>Smart Search</h4>
+      <p>Search recipes by name or ingredients with live filtering and sorting.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">❤️</div>
+      <h4>Save Favorites</h4>
+      <p>Save your favourite recipes locally so they're always available.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">➕</div>
+      <h4>Add Recipes</h4>
+      <p>Contribute your own recipes to the collection anytime.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌍</div>
+      <h4>World Cuisines</h4>
+      <p>Browse Indian, Italian, Mexican, Chinese, Japanese and more.</p>
+    </div>
+  </div>
+
+  <!-- Browser Info using navigator (BOM) -->
+  <div class="browser-info" id="browserInfo"></div>
+
+  <div class="team-section">
+    <h3>👥 Meet the Team</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h4>Varun</h4>
+        <p>B.Tech CSE · Sem 2</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h4>Bharat</h4>
+        <p>B.Tech CSE · Sem 2</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><h3>🌿 Olive & Oregano</h3><p>Your home for authentic recipes from around the world.</p></div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div><h3>Project Team</h3><p>👨‍💻 <strong>Varun</strong></p><p>👨‍💻 <strong>Bharat</strong></p><p>B.Tech CSE — Sem 2</p></div>
+  </div>
+  <p class="footer-copy">&copy; </p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initApp();
+  renderBrowserInfo();
+</script>
+</body>
+</html>

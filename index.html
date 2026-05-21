@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive & Oregano | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <div class="logo" onclick="location.href='index.html'">🌿 Olive & Oregano</div>
+  <button class="hamburger" id="hamburger">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="recipes.html">Recipes</a></li>
+    <li><a href="add-recipe.html">Add Recipe</a></li>
+    <li><a href="favorites.html">Favorites</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" id="authNavBtn" onclick="openAuthModal()">Login</a></li>
+  </ul>
+</nav>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="loginForm">
+      <h2>Welcome Back 👋</h2>
+      <input type="email" id="loginEmail" placeholder="Email Address" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <p class="form-error" id="loginError"></p>
+      <button class="btn-primary full-width" onclick="handleLogin()">Login</button>
+    </div>
+    <div id="signupForm" style="display:none;">
+      <h2>Create Account 🍽️</h2>
+      <input type="text" id="signupName" placeholder="Full Name" />
+      <input type="email" id="signupEmail" placeholder="Email Address" />
+      <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" />
+      <p class="form-error" id="signupError"></p>
+      <button class="btn-primary full-width" onclick="handleSignup()">Sign Up</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Global Tastes,<br/>Home Made.</h1>
+  <p>Search recipes by name or ingredients and start your culinary journey.</p>
+  <div class="hero-search-bar">
+    <input type="text" id="heroSearch" placeholder="🔍  Search recipes or ingredients..." />
+    <button class="btn-primary" onclick="doHeroSearch()">Search</button>
+  </div>
+</div>
+
+<!-- RECIPE OF THE DAY -->
+<div class="container">
+  <h2 class="section-title">⭐ Recipe of the Day</h2>
+  <div id="recipeOfDay"></div>
+</div>
+
+<!-- TIP BOX -->
+<div class="tip-box container">
+  <p>💡 <strong>Cooking Tip:</strong> <span id="tipText"></span></p>
+</div>
+
+<!-- CUISINE GRID -->
+<div class="container">
+  <h2 class="section-title">Explore Cuisines</h2>
+  <div class="cuisine-grid">
+    <div class="cuisine-card" onclick="location.href='recipes.html?cuisine=Indian'">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=60" alt="Indian" />
+      <div class="cuisine-overlay">🇮🇳 Indian</div>
+    </div>
+    <div class="cuisine-card" onclick="location.href='recipes.html?cuisine=Italian'">
+      <img src="https://images.unsplash.com/photo-1498579150354-977475b7ea0b?auto=format&fit=crop&w=500&q=60" alt="Italian" />
+      <div class="cuisine-overlay">🇮🇹 Italian</div>
+    </div>
+    <div class="cuisine-card" onclick="location.href='recipes.html?cuisine=Mexican'">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=60" alt="Mexican" />
+      <div class="cuisine-overlay">🇲🇽 Mexican</div>
+    </div>
+    <div class="cuisine-card" onclick="location.href='recipes.html?cuisine=Chinese'">
+      <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=500&q=60" alt="Chinese" />
+      <div class="cuisine-overlay">🇨🇳 Chinese</div>
+    </div>
+    <div class="cuisine-card" onclick="location.href='recipes.html?cuisine=Japanese'">
+      <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=500&q=60" alt="Japanese" />
+      <div class="cuisine-overlay">🇯🇵 Japanese</div>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE DETAIL MODAL -->
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal-box recipe-detail-box">
+    <button class="modal-close" onclick="closeRecipeModal()">✕</button>
+    <div id="recipeModalContent"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>🌿 Olive & Oregano</h3>
+      <p>Your home for authentic recipes from around the world.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Project Team</h3>
+      <p>👨‍💻 <strong>Varun</strong></p>
+      <p>👨‍💻 <strong>Bharat</strong></p>
+      <p>B.Tech CSE — Sem 2</p>
+    </div>
+  </div>
+  <p class="footer-copy">&copy; 2025 Olive & Oregano · Made with ❤️ for JS Eval 2</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initApp();
+  renderRecipeOfDay();
+  startTipRotator();
+</script>
+</body>
+</html>
